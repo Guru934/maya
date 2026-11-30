@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="talk_to_maya"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_talk_short"
+        android:shortcutLongLabel="@string/shortcut_talk_long">
+        <intent
+            android:action="com.example.maya.ACTION_START_LIVE"
+            android:targetPackage="com.aistudio.aether.kqmzvx"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="add_reminder"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_reminder_short"
+        android:shortcutLongLabel="@string/shortcut_reminder_long">
+        <intent
+            android:action="com.example.maya.ACTION_ADD_REMINDER"
+            android:targetPackage="com.aistudio.aether.kqmzvx"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="quick_note"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutShortLabel="@string/shortcut_note_short"
+        android:shortcutLongLabel="@string/shortcut_note_long">
+        <intent
+            android:action="com.example.maya.ACTION_QUICK_NOTE"
+            android:targetPackage="com.aistudio.aether.kqmzvx"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>

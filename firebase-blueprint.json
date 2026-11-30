@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user preferences, E2EE key fingerprint, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "preferredVoiceTts": { "type": "boolean", "description": "Speak assistant replies aloud" },
+        "localPrivacyMode": { "type": "boolean", "description": "Prefer on-device intent routing before cloud" },
+        "offlineSyncEnabled": { "type": "boolean", "description": "Enable Room offline queue and Firestore sync" },
+        "encryptionKeyFingerprint": { "type": "string", "description": "SHA-256 fingerprint of active E2EE vault key" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "preferredVoiceTts", "localPrivacyMode", "offlineSyncEnabled", "createdAt", "updatedAt"]
+    },
+    "EncryptedMemory": {
+      "title": "EncryptedMemory",
+      "description": "End-to-end encrypted personalized interaction memory synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["preference", "contact_alias", "routine", "fact", "interaction"] },
+        "encryptedPayload": { "type": "string", "description": "Base64 AES-256-GCM ciphertext" },
+        "iv": { "type": "string", "description": "Base64 GCM initialization vector" },
+        "searchTokens": { "type": "array", "description": "Normalized blind/client search tokens" },
+        "sourceDevice": { "type": "string" },
+        "importance": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "encryptedPayload", "iv", "sourceDevice", "importance", "createdAt", "updatedAt"]
+    },
+    "EncryptedVaultItem": {
+      "title": "EncryptedVaultItem",
+      "description": "Encrypted saved note, Keep/Workspace draft, or search bookmark synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["keep_note", "calendar_event", "gmail_draft", "saved_search", "contact_shortcut", "photo_memo"] },
+        "titlePreview": { "type": "string" },
+        "encryptedPayload": { "type": "string" },
+        "iv": { "type": "string" },
+        "searchTokens": { "type": "array" },
+        "workspaceSynced": { "type": "boolean" },
+        "sourceDevice": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "encryptedPayload", "iv", "workspaceSynced", "sourceDevice", "createdAt", "updatedAt"]
+    },
+    "EncryptedConversationTurn": {
+      "title": "EncryptedConversationTurn",
+      "description": "Encrypted conversational AI turn with routing layer telemetry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "routingLayer": { "type": "string", "enum": ["local_intent", "gemini_cloud", "offline_cache"] },
+        "actionType": { "type": "string" },
+        "encryptedContent": { "type": "string" },
+        "iv": { "type": "string" },
+        "sourceDevice": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "routingLayer", "actionType", "encryptedContent", "iv", "sourceDevice", "createdAt", "updatedAt"]
+    },
+    "ConnectedDevice": {
+      "title": "ConnectedDevice",
+      "description": "Registered mobile/cross-platform device participating in real-time sync.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string", "enum": ["android", "ios", "web"] },
+        "appVersion": { "type": "string" },
+        "e2eeReady": { "type": "boolean" },
+        "lastSyncAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deviceName", "platform", "appVersion", "e2eeReady", "lastSyncAt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and security preferences."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/EncryptedMemory" },
+      "description": "End-to-end encrypted personalized assistant memories."
+    },
+    "/users/{userId}/vaultItems/{itemId}": {
+      "schema": { "$ref": "#/entities/EncryptedVaultItem" },
+      "description": "End-to-end encrypted notes, Workspace items, and saved searches."
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedConversationTurn" },
+      "description": "Synced encrypted conversational AI history."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ConnectedDevice" },
+      "description": "Connected cross-platform devices synced in real time."
+    }
+  }
+}

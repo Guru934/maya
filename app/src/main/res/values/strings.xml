@@ -1,0 +1,284 @@
+<resources>
+    <string name="app_name">Maya</string>
+    <string name="tagline">Your voice assistant for calls, reminders, notes and more.</string>
+
+    <!-- Login -->
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="continue_as_test_user">Try without signing in</string>
+    <string name="exit_test_preview">Sign out / Exit preview</string>
+    <string name="auth_tagline">Your voice assistant for calls, reminders, notes and more.</string>
+    <string name="auth_benefit_bilingual">Talk naturally in English or Hindi</string>
+    <string name="auth_benefit_controls">Controls your phone: calls, apps, alarms</string>
+    <string name="auth_benefit_private">Your memories stay private</string>
+    <string name="sign_out">Sign out</string>
+
+    <!-- Navigation (3 Tabs) -->
+    <string name="nav_assistant">Maya</string>
+    <string name="nav_my_stuff">My Stuff</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_workspace">Google Account</string>
+    <string name="nav_vault">Privacy &amp; Backup</string>
+
+    <!-- Language -->
+    <string name="language_section_title">Language</string>
+    <string name="language_section_subtitle">Choose English, Hindi (हिन्दी), or both.</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_bilingual">Both</string>
+
+    <!-- Maya Home & Live Voice -->
+    <string name="assistant_prompt_hint">Ask Maya anything…</string>
+    <string name="assistant_prompt_hint_hi">माया से कुछ भी पूछें…</string>
+    <string name="tap_to_speak">Tap for Live voice • Hold for quick voice</string>
+    <string name="maya_live_badge">Live</string>
+    <string name="maya_live_connecting">Connecting to Maya…</string>
+    <string name="maya_live_connecting_hi">माया से जुड़ रहे हैं…</string>
+    <string name="maya_live_active">Listening… talk naturally anytime</string>
+    <string name="maya_live_active_hi">सुन रही हूँ… आराम से बात करें</string>
+    <string name="maya_live_muted">Microphone muted</string>
+    <string name="maya_live_end">End</string>
+    <string name="maya_live_mute">Mute</string>
+    <string name="maya_live_unmute">Unmute</string>
+    <string name="listening_now">Listening…</string>
+    <string name="listening_now_hi">सुन रही हूँ…</string>
+    <string name="speaking_now">Speaking…</string>
+    <string name="thinking_now">Maya is thinking…</string>
+    <string name="open_tools_sheet">Maya Options</string>
+    <string name="processing_local">Done</string>
+    <string name="processing_gemini">Maya</string>
+    <string name="processing_offline">Offline</string>
+    <string name="attach_photo">Attach photo</string>
+    <string name="toggle_voice_reply">Speak replies</string>
+    <string name="send_command">Send</string>
+    <string name="execute_action">Open</string>
+
+    <!-- Suggestion Chips -->
+    <string name="chip_set_reminder">Set a reminder</string>
+    <string name="chip_whats_on_my_day">What\'s on my day?</string>
+    <string name="chip_remember_something">Remember something</string>
+    <string name="chip_call_someone">Call someone</string>
+
+    <!-- My Stuff Tab -->
+    <string name="my_stuff_title">My Stuff</string>
+    <string name="tab_reminders">Reminders</string>
+    <string name="tab_notes">Notes</string>
+    <string name="tab_memories">Memories</string>
+    <string name="add_reminder">Add reminder</string>
+    <string name="add_note">Add note</string>
+    <string name="add_memory">Add memory</string>
+    <string name="notes_search_hint">Search your notes…</string>
+
+    <!-- Google Account / Workspace -->
+    <string name="workspace_title">Accounts &amp; Google</string>
+    <string name="connect_workspace">Connect Google</string>
+    <string name="workspace_connected">Connected</string>
+    <string name="refresh_workspace">Refresh</string>
+    <string name="quick_apps_title">Quick App Launchers</string>
+
+    <!-- Privacy & Backup -->
+    <string name="vault_title">Privacy &amp; Backup</string>
+    <string name="vault_search_hint">Search saved notes and memories…</string>
+    <string name="connected_devices">Your Devices</string>
+    <string name="backup_drive_button">Back up to Google Drive</string>
+    <string name="export_local_button">Export backup</string>
+    <string name="restore_local_button">Restore backup</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="offline_mode_label">Offline mode</string>
+    <string name="local_privacy_label">Fast on-device actions</string>
+    <string name="sync_pending_queue">Waiting to sync</string>
+    <string name="sync_now">Sync now</string>
+    <string name="back_to_settings">Back</string>
+    <string name="biometric_lock_label">Biometric lock</string>
+    <string name="biometric_lock_subtitle">Use fingerprint, face, or PIN to unlock private notes and backup settings.</string>
+    <string name="biometric_unlock_button">Unlock with biometrics</string>
+    <string name="biometric_lock_now">Lock now</string>
+    <string name="background_sync_label">Background sync</string>
+    <string name="background_sync_subtitle">Keep your notes and memories synced automatically.</string>
+
+    <!-- Permissions -->
+    <string name="permission_mic_title">Allow microphone?</string>
+    <string name="permission_mic_rationale">Maya uses your microphone to hear your voice commands and talk with you live.</string>
+    <string name="permission_contacts_title">Allow Contacts &amp; Phone?</string>
+    <string name="permission_contacts_rationale">Maya uses your contacts and phone access to call or message people by name. Everything stays on your device.</string>
+    <string name="permission_call_rationale">Allow Phone access for direct calling, or Maya will open your dialer.</string>
+    <string name="permission_notifications_title">Allow reminder alerts?</string>
+    <string name="permission_notifications_rationale">Allow notifications so Maya can alert you right on time when your reminders go off.</string>
+    <string name="permission_exact_alarm_title">Allow exact reminder timing?</string>
+    <string name="permission_exact_alarm_rationale">Allow alarms &amp; reminders in Settings so Maya alerts you at the exact minute, even when your phone is idle.</string>
+    <string name="permission_location_title">Allow Location?</string>
+    <string name="permission_location_rationale">Maya uses your location only when you ask where you are, share your location, or search nearby places.</string>
+    <string name="permission_bluetooth_title">Allow Nearby Devices?</string>
+    <string name="permission_bluetooth_rationale">Maya needs Nearby Devices permission to check Bluetooth status and show the Bluetooth turn-on prompt.</string>
+    <string name="permission_write_settings_title">Allow Modify System Settings?</string>
+    <string name="permission_write_settings_rationale">Allow Maya to modify system settings so she can change your screen brightness for you.</string>
+    <string name="permission_dnd_title">Allow Do Not Disturb access?</string>
+    <string name="permission_dnd_rationale">Allow Do Not Disturb access so Maya can switch your phone to Silent or Do Not Disturb mode.</string>
+    <string name="permission_allow_action">Allow</string>
+    <string name="permission_open_settings">Open Settings</string>
+    <string name="permission_not_now">Not now</string>
+
+    <!-- What can Maya do? -->
+    <string name="capabilities_title">What can Maya do?</string>
+    <string name="capabilities_subtitle">Tap Try it on any command to run it right away.</string>
+    <string name="capabilities_search_hint">Search commands (English or Hindi)…</string>
+    <string name="capabilities_try_it">Try it</string>
+    <string name="back_action">Back</string>
+
+    <!-- Image Studio & Maps -->
+    <string name="image_studio_title">Image Studio</string>
+    <string name="image_studio_subtitle">Create and edit images with Maya</string>
+    <string name="image_studio_prompt_hint">Describe an image to create or edit…</string>
+    <string name="image_studio_generate">Create image</string>
+    <string name="image_studio_edit">Apply edit</string>
+    <string name="image_studio_pick_photo">Pick a photo</string>
+    <string name="image_studio_save_file">Save image</string>
+    <string name="image_studio_clear_input">Clear photo</string>
+    <string name="maps_explorer_title">Maps</string>
+    <string name="maps_explorer_subtitle">Find places and get local guidance</string>
+    <string name="maps_search_hint">Ask about nearby cafes, parks, pharmacies…</string>
+    <string name="maps_center_location">Use my location</string>
+    <string name="maps_search_action">Search</string>
+    <string name="maps_attribution">Google Maps</string>
+
+    <!-- Chat Actions -->
+    <string name="new_chat_thread">New chat</string>
+    <string name="clear_chat_title">Start a new chat?</string>
+    <string name="clear_chat_message">This clears your messages on this device. Your reminders, notes, and memories stay safe.</string>
+    <string name="clear_chat_confirm">Clear chat</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="stop_generating">Stop</string>
+    <string name="stop_speaking">Stop</string>
+    <string name="copy_message">Copy</string>
+    <string name="speak_message">Listen</string>
+    <string name="copied_to_clipboard">Copied</string>
+    <string name="grant_contacts_permission">Allow Contacts</string>
+
+    <!-- App Shortcuts, Widget & Quick Settings Tile -->
+    <string name="shortcut_talk_short">Talk to Maya</string>
+    <string name="shortcut_talk_long">Start Live voice with Maya</string>
+    <string name="shortcut_reminder_short">Add reminder</string>
+    <string name="shortcut_reminder_long">Create a new Maya reminder</string>
+    <string name="shortcut_note_short">Quick note</string>
+    <string name="shortcut_note_long">Save a quick note in Maya</string>
+    <string name="widget_maya_label">Maya Today</string>
+    <string name="widget_maya_description">Talk to Maya quickly and see today\'s date, battery, and next reminder.</string>
+    <string name="qs_tile_ask_maya">Ask Maya</string>
+
+    <!-- Chat History Drawer -->
+    <string name="chat_history_title">Chat History</string>
+    <string name="chat_history_new_chat">New chat</string>
+    <string name="chat_history_empty">No past chats yet. Start talking with Maya!</string>
+    <string name="chat_history_search_hint">Search past chats…</string>
+    <string name="chat_history_clear_all">Clear all chats</string>
+    <string name="chat_history_clear_all_title">Clear all chat history?</string>
+    <string name="chat_history_clear_all_message">This deletes all past conversations on this device. Your reminders, notes, and memories stay safe.</string>
+    <string name="chat_history_rename">Rename chat</string>
+    <string name="chat_history_pin">Pin chat</string>
+    <string name="chat_history_unpin">Unpin chat</string>
+    <string name="chat_history_delete">Delete chat</string>
+
+    <!-- Proactive & Settings Additions -->
+    <string name="daily_briefing_title">Daily morning briefing</string>
+    <string name="daily_briefing_subtitle">Get a daily summary notification with your date, reminders, and calendar.</string>
+    <string name="quiet_hours_title">Sleep-time quiet hours</string>
+    <string name="quiet_hours_subtitle">No spoken replies or reminder alerts while you sleep.</string>
+    <string name="default_assistant_title">Default digital assistant</string>
+    <string name="default_assistant_subtitle">Set Maya for power-button or corner-swipe assistant launch.</string>
+    <string name="memory_quick_link_title">Memory</string>
+    <string name="memory_quick_link_subtitle">View or delete what Maya remembers about you.</string>
+    <string name="voice_preview_action">Preview</string>
+    <string name="voice_speed_label">Speaking speed</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Meet Maya</string>
+    <string name="onboarding_welcome_subtitle">Tell me your name and language so I can sound just right for you.</string>
+    <string name="onboarding_name_hint">Your first name</string>
+    <string name="onboarding_language_label">Preferred language</string>
+    <string name="onboarding_permissions_title">Quick permissions</string>
+    <string name="onboarding_permissions_subtitle">Allow Microphone to talk hands-free and Contacts to call or message people by name. You stay in control anytime.</string>
+    <string name="onboarding_grant_now">Grant now</string>
+    <string name="onboarding_ready_title">You\'re all set!</string>
+    <string name="onboarding_try_prompt">Try saying: \"What time is it?\"</string>
+    <string name="onboarding_try_button">Try \"What time is it?\"</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_finish">Start using Maya</string>
+
+    <!-- Appearance: Theme & Accent Color -->
+    <string name="appearance_section_title">Appearance</string>
+    <string name="theme_picker_label">Theme</string>
+    <string name="accent_picker_label">Accent color</string>
+    <string name="a11y_maya_thinking">Maya is typing a response</string>
+    <string name="a11y_online_status">Maya is online</string>
+    <string name="a11y_offline_status">Maya is offline</string>
+
+    <!-- Today Card Live Battery Status & Alerts -->
+    <string name="battery_status_charging">Charging</string>
+    <string name="battery_status_charging_ac">Charging · AC</string>
+    <string name="battery_status_charging_usb">Charging · USB</string>
+    <string name="battery_status_charging_wireless">Wireless</string>
+    <string name="battery_status_full">Full</string>
+    <string name="battery_status_low">Low</string>
+    <string name="battery_status_on_battery">On battery</string>
+    <string name="battery_low_alert_title">Low battery · %1$d%%</string>
+    <string name="battery_critical_alert_title">Critical battery · %1$d%%</string>
+    <string name="battery_low_alert_generic_title">Low battery</string>
+    <string name="battery_low_alert_subtitle">Plug in your charger soon. Tap for battery options.</string>
+    <string name="battery_critical_alert_subtitle">Plug in now to keep your phone on. Tap for options.</string>
+
+    <!-- Live Voice Upgrades: Hands-Free, Car Mode, Camera, Reply Pace -->
+    <string name="live_reply_pace_title">How quickly Maya replies</string>
+    <string name="live_reply_pace_subtitle">Tune pause timing so Maya never cuts you off or waits too long.</string>
+    <string name="live_car_mode_label">Car / Hands-free</string>
+    <string name="live_car_mode_exit">Exit Car Mode</string>
+    <string name="live_car_mode_subtitle">Stays on with screen off · Reads reminders aloud · Asks before calling or texting</string>
+    <string name="live_keep_screen_on">Keep screen on</string>
+    <string name="live_show_maya">Show Maya</string>
+    <string name="live_stop_camera">Stop camera</string>
+    <string name="live_camera_active_badge">Maya can see this</string>
+    <string name="live_tap_caption_to_copy">Tap any line to copy</string>
+    <string name="live_reconnecting_chip">Reconnecting…</string>
+    <string name="live_auto_stop_label">Auto-stop in %1$s</string>
+    <string name="live_auto_stop_off_car">Hands-free · Stays on</string>
+    <string name="live_thinking_label">Maya is thinking…</string>
+    <string name="live_thinking_label_hi">माया सोच रही है…</string>
+    <string name="permission_camera_title">Allow Camera?</string>
+    <string name="permission_camera_rationale">Maya uses your camera only while Show Maya is active so she can read signs, translate text, or answer questions about what you show her.</string>
+    <string name="talk_notification_title">Notification shade shortcut</string>
+    <string name="talk_notification_subtitle">Keep a quiet \"Talk to Maya\" button in your notification shade for instant hands-free voice.</string>
+    <string name="hands_free_notification_title">Maya Hands-Free is active</string>
+    <string name="hands_free_notification_body">Live voice stays on even with the screen off. Tap Stop anytime.</string>
+    <string name="hands_free_notification_stop">Stop</string>
+    <string name="hands_free_notification_talk">Talk to Maya</string>
+
+    <!-- Model Routing, Smart Mode & Diagnostics -->
+    <string name="smart_mode_label">Smart mode</string>
+    <string name="smart_mode_cd">Smart mode (Gemini 3.8 Flash)</string>
+    <string name="smart_mode_active_banner">Smart mode · Gemini 3.8 Flash (%1$d/%2$d today)</string>
+    <string name="live_think_harder_title">Think harder (slower)</string>
+    <string name="live_think_harder_subtitle">Uses deeper reasoning for your next Live call only, then resets to off.</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_settings_subtitle">Test models, daily usage guard, and last 20 requests.</string>
+    <string name="diagnostics_test_card_title">Model Health Check</string>
+    <string name="diagnostics_test_card_subtitle">Sends \"hi\" to each configured model to verify which ones respond and how fast.</string>
+    <string name="diagnostics_test_models_button">Test models</string>
+    <string name="diagnostics_testing_models">Testing models…</string>
+    <string name="diagnostics_usage_title">Daily Usage Guard</string>
+    <string name="diagnostics_usage_subtitle">Resets daily. When the main model drops below 10% quota left, Maya automatically prefers the backup model.</string>
+    <string name="diagnostics_models_info_title">Configured Models &amp; Availability</string>
+    <string name="diagnostics_recent_requests_title">Last %1$d Requests (max 20)</string>
+    <string name="diagnostics_clear_logs">Clear</string>
+    <string name="diagnostics_empty_logs">No requests logged yet. Send a message or tap Test models above.</string>
+
+    <!-- Real Media Playback: YT Music, YouTube Cards & Mini-Player -->
+    <string name="media_listener_service_label">Maya Now Playing Reader</string>
+    <string name="mini_player_playing_fallback">Media playing</string>
+    <string name="mini_player_play_cd">Play</string>
+    <string name="mini_player_pause_cd">Pause</string>
+    <string name="mini_player_next_cd">Next track</string>
+    <string name="youtube_card_play_again">Play again</string>
+    <string name="youtube_card_next_result">Next result</string>
+    <string name="youtube_card_open_youtube">Open in YouTube</string>
+</resources>

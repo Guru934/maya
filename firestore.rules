@@ -1,0 +1,193 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+    function isValidSearchTokens(tokens) {
+      return tokens is list &&
+             tokens.size() <= 25 &&
+             (tokens.size() == 0 || (tokens[0] is string && tokens[0].size() <= 64));
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             data.preferredVoiceTts is bool &&
+             data.localPrivacyMode is bool &&
+             data.offlineSyncEnabled is bool &&
+             (!('encryptionKeyFingerprint' in data) || (data.encryptionKeyFingerprint is string && data.encryptionKeyFingerprint.size() <= 128)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidEncryptedMemory(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.category in ['preference', 'contact_alias', 'routine', 'fact', 'interaction'] &&
+             data.encryptedPayload is string && data.encryptedPayload.size() >= 1 && data.encryptedPayload.size() <= 4096 &&
+             data.iv is string && data.iv.size() >= 8 && data.iv.size() <= 64 &&
+             (!('searchTokens' in data) || isValidSearchTokens(data.searchTokens)) &&
+             data.sourceDevice is string && data.sourceDevice.size() >= 1 && data.sourceDevice.size() <= 80 &&
+             data.importance is int && data.importance >= 1 && data.importance <= 5 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidEncryptedVaultItem(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.itemType in ['keep_note', 'calendar_event', 'gmail_draft', 'saved_search', 'contact_shortcut', 'photo_memo'] &&
+             (!('titlePreview' in data) || (data.titlePreview is string && data.titlePreview.size() <= 120)) &&
+             data.encryptedPayload is string && data.encryptedPayload.size() >= 1 && data.encryptedPayload.size() <= 16384 &&
+             data.iv is string && data.iv.size() >= 8 && data.iv.size() <= 64 &&
+             (!('searchTokens' in data) || isValidSearchTokens(data.searchTokens)) &&
+             data.workspaceSynced is bool &&
+             data.sourceDevice is string && data.sourceDevice.size() >= 1 && data.sourceDevice.size() <= 80 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversationTurn(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.role in ['user', 'assistant'] &&
+             data.routingLayer in ['local_intent', 'gemini_cloud', 'offline_cache'] &&
+             data.actionType is string && data.actionType.size() <= 64 &&
+             data.encryptedContent is string && data.encryptedContent.size() >= 1 && data.encryptedContent.size() <= 16384 &&
+             data.iv is string && data.iv.size() >= 8 && data.iv.size() <= 64 &&
+             data.sourceDevice is string && data.sourceDevice.size() >= 1 && data.sourceDevice.size() <= 80 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConnectedDevice(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 80 &&
+             data.platform in ['android', 'ios', 'web'] &&
+             data.appVersion is string && data.appVersion.size() >= 1 && data.appVersion.size() <= 32 &&
+             data.e2eeReady is bool &&
+             isValidTimestamp(data.lastSyncAt) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredVoiceTts', 'localPrivacyMode', 'offlineSyncEnabled', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'preferredVoiceTts', 'localPrivacyMode', 'offlineSyncEnabled', 'encryptionKeyFingerprint', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'preferredVoiceTts', 'localPrivacyMode', 'offlineSyncEnabled', 'encryptionKeyFingerprint', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /memories/{memoryId} {
+        allow get: if isOwner(userId) && isValidId(memoryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(memoryId) &&
+                         incoming().keys().hasAll(['userId', 'category', 'encryptedPayload', 'iv', 'sourceDevice', 'importance', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'category', 'encryptedPayload', 'iv', 'searchTokens', 'sourceDevice', 'importance', 'createdAt', 'updatedAt']) &&
+                         isValidEncryptedMemory(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(memoryId) &&
+                         isValidEncryptedMemory(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['category', 'encryptedPayload', 'iv', 'searchTokens', 'sourceDevice', 'importance', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(memoryId);
+      }
+
+      match /vaultItems/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         incoming().keys().hasAll(['userId', 'itemType', 'encryptedPayload', 'iv', 'workspaceSynced', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'itemType', 'titlePreview', 'encryptedPayload', 'iv', 'searchTokens', 'workspaceSynced', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                         isValidEncryptedVaultItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         isValidEncryptedVaultItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['itemType', 'titlePreview', 'encryptedPayload', 'iv', 'searchTokens', 'workspaceSynced', 'sourceDevice', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /conversations/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(messageId) &&
+                         incoming().keys().hasAll(['userId', 'role', 'routingLayer', 'actionType', 'encryptedContent', 'iv', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'role', 'routingLayer', 'actionType', 'encryptedContent', 'iv', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                         isValidConversationTurn(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(messageId) &&
+                         isValidConversationTurn(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['encryptedContent', 'iv', 'actionType', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId) && isValidId(deviceId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         incoming().keys().hasAll(['userId', 'deviceName', 'platform', 'appVersion', 'e2eeReady', 'lastSyncAt', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'deviceName', 'platform', 'appVersion', 'e2eeReady', 'lastSyncAt', 'createdAt', 'updatedAt']) &&
+                         isValidConnectedDevice(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         isValidConnectedDevice(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['deviceName', 'platform', 'appVersion', 'e2eeReady', 'lastSyncAt', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(deviceId);
+      }
+    }
+  }
+}

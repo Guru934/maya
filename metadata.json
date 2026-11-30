@@ -1,0 +1,6 @@
+{
+  "name": "Maya",
+  "description": "Voice-first bilingual Gemini AI personal assistant with real device actions, Google Workspace sync, and encrypted cross-device memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
