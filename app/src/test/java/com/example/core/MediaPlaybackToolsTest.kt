@@ -108,7 +108,7 @@ class MediaPlaybackToolsTest {
         """.trimIndent()
 
         val fakeYtClient = YouTubeDataApiClient(
-            apiKeyProvider = { "AIzaFakeTestKeyForUnitTest12345" },
+            apiKeyProvider = { "test-youtube-key-12345" },
             httpClient = mockHttpClient(200, sampleYouTubeJson)
         )
         val bridge = MayaMediaSessionBridge(
@@ -293,7 +293,7 @@ class MediaPlaybackToolsTest {
             }
         """.trimIndent()
         val quotaClient = YouTubeDataApiClient(
-            apiKeyProvider = { "AIzaRealLookingKeyForQuotaTest" },
+            apiKeyProvider = { "test-youtube-quota-key-12345" },
             httpClient = mockHttpClient(403, quotaBody)
         )
         val toolsQuota = MayaMediaTools(

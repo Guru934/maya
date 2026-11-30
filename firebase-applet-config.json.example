@@ -1,0 +1,11 @@
+{
+  "projectId": "your-firebase-project-id",
+  "appId": "1:YOUR_FIREBASE_PROJECT_NUMBER:web:YOUR_WEB_APP_ID",
+  "apiKey": "YOUR_FIREBASE_WEB_API_KEY",
+  "authDomain": "your-firebase-project-id.firebaseapp.com",
+  "storageBucket": "your-firebase-project-id.firebasestorage.app",
+  "messagingSenderId": "YOUR_FIREBASE_PROJECT_NUMBER",
+  "measurementId": "",
+  "oAuthClientId": "YOUR_WEB_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

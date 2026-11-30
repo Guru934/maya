@@ -14,6 +14,26 @@
 .externalNativeBuild
 .cxx
 local.properties
-.env
-debug.keystore
 *-debug.log
+
+# Environment secrets (keep .env.example tracked with placeholders only)
+.env
+.env.*
+!.env.example
+
+# Firebase & Google Services configuration (contains API keys & project IDs)
+google-services.json
+app/google-services.json
+firebase-applet-config.json
+app/src/main/res/values/firebase_applet_config.xml
+
+# Signing keystores & credentials
+*.keystore
+*.jks
+*.p12
+debug.keystore
+debug.keystore.base64
+
+# Platform / build artifacts
+.build-outputs/
+.aistudio/
